@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vulcan-language-model"
+version = "0.1.0"
+description = "A tiny Transformer language model in PyTorch (CUDA-aware)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vulcan" }]
+dependencies = [
+  "torch>=2.2",
+  "tqdm>=4.66",
+  "datasets>=2.20",
+  "tokenizers>=0.15",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.6.0",
+]
+
+[project.scripts]
+vulcan-lm-train = "vulcan_lm.train:main"
+vulcan-lm-download = "vulcan_lm.download:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+

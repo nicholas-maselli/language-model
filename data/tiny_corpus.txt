@@ -1,0 +1,11 @@
+Hello world.
+This is a tiny corpus for a tiny language model.
+
+The goal is to prove the training loop works end-to-end:
+- download (optional)
+- tokenize
+- train
+- generate
+
+Once it works, swap in a FineWeb subset.
+
